@@ -1,0 +1,441 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #E05D3F;
+  --color-secondary: #2E2A5E;
+  --color-accent: #F2A93B;
+  --color-bg: #FFFFFF;
+  --color-soft-bg: #F6F4F1;
+  --color-text: #231F20;
+  
+  --color-status-success: #1B7A3D;
+  --color-status-warning: #D97706;
+  --color-status-error: #B91C1C;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --color-primary: #E05D3F;
+  --color-secondary: #2E2A5E;
+  --color-accent: #F2A93B;
+  --color-bg: #FFFFFF;
+  --color-soft-bg: #F6F4F1;
+  --color-text: #231F20;
+  
+  --color-status-success: #1B7A3D;
+  --color-status-warning: #D97706;
+  --color-status-error: #B91C1C;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  max-width: 100vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Touch-action optimization for mobile devices */
+@media (pointer: coarse) {
+  button, a, input, select {
+    touch-action: manipulation;
+  }
+}
+
+/* Custom scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+  width: 0;
+  height: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--color-secondary);
+}
+
+@keyframes vt-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.vt-float {
+  animation: vt-float 7s ease-in-out infinite;
+}
+
+.vt-glow-orb {
+  animation: vt-float 10s ease-in-out infinite;
+}
+
+.vt-entry-intro {
+  --intro-ink: #2e2a5e;
+  --intro-muted: #69758d;
+  --intro-coral: #e05d3f;
+  --intro-green: #208454;
+  position: fixed;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(232, 238, 248, .34), transparent 42%),
+    #fbfaf8;
+  color: var(--intro-ink);
+}
+.vt-entry-intro::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .32;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(46,42,94,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(46,42,94,.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 26%, #000 72%, transparent 96%);
+}
+.vt-intro-topline {
+  position: absolute;
+  top: clamp(22px, 4.8vh, 48px);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(820px, calc(100% - 48px));
+  margin-inline: auto;
+  border-bottom: 1px solid rgba(46,42,94,.12);
+  padding-bottom: 13px;
+}
+.vt-intro-wordmark {
+  color: var(--intro-ink);
+  font: 800 12px/1 Manrope, sans-serif;
+  letter-spacing: .16em;
+}
+.vt-intro-wordmark span { color: var(--intro-coral); }
+.vt-intro-network {
+  color: #777c8e;
+  font: 700 10px/1.2 Inter, sans-serif;
+  letter-spacing: .13em;
+  text-align: right;
+}
+.vt-intro-main {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 78px 18px 34px;
+  transform: translateY(7px);
+}
+.vt-intro-stage {
+  width: min(608px, calc(100vw - 36px));
+  perspective: 1300px;
+}
+.vt-intro-card-stack {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.vt-intro-card-underlay {
+  position: absolute;
+  inset: 8px -7px -9px 7px;
+  border: 1px solid rgba(46,42,94,.08);
+  border-radius: 19px;
+  background: #f1efec;
+  box-shadow: 0 19px 48px rgba(46,42,94,.075);
+}
+.vt-intro-record {
+  position: relative;
+  overflow: hidden;
+  min-height: 314px;
+  padding: 30px 34px 23px;
+  border: 1px solid rgba(46,42,94,.13);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,255,255,.92));
+  box-shadow: 0 26px 68px rgba(46,42,94,.105), 0 3px 8px rgba(46,42,94,.04);
+  backface-visibility: hidden;
+}
+.vt-intro-record::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--intro-green) 0 34%, var(--intro-coral) 34% 38%, transparent 38%);
+  transform-origin: left;
+  animation: vt-intro-accent 1s .22s both;
+}
+.vt-intro-record-head {
+  display: flex;
+  min-height: 122px;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+.vt-intro-record-title {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.vt-intro-record-title > span {
+  color: #8a8e9c;
+  font: 800 9px/1.4 Inter, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.vt-intro-record-title > span i {
+  color: var(--intro-coral);
+  font-style: normal;
+}
+.vt-intro-record-title strong {
+  margin-top: 13px;
+  color: var(--intro-ink);
+  font: 800 28px/1.1 Manrope, sans-serif;
+  letter-spacing: -.045em;
+}
+.vt-intro-record-title small {
+  margin-top: 7px;
+  color: var(--intro-muted);
+  font: 500 13px/1.5 Inter, sans-serif;
+}
+.vt-intro-verified {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(32,132,84,.22);
+  border-radius: 999px;
+  padding: 8px 10px;
+  background: #f1faf4;
+  color: var(--intro-green);
+  font: 800 8px/1 Inter, sans-serif;
+  letter-spacing: .055em;
+  white-space: nowrap;
+}
+.vt-intro-dose-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 3px 0 21px;
+  padding-top: 1px;
+}
+.vt-intro-dose-connector {
+  position: absolute;
+  top: 13px;
+  left: 7%;
+  width: 86%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--intro-green), rgba(32,132,84,.52) 45%, rgba(46,42,94,.1));
+  transform-origin: left;
+}
+.vt-intro-dose {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 42px;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  color: #8991a2;
+}
+.vt-intro-dose-node {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid #d6d9df;
+  border-radius: 50%;
+  background: #fff;
+  color: #858c9c;
+  font: 700 8px/1 Inter, sans-serif;
+}
+.vt-intro-dose-node.is-complete {
+  border-color: var(--intro-green);
+  background: var(--intro-green);
+  color: #fff;
+}
+.vt-intro-dose-label {
+  font: 700 8px/1.2 Inter, sans-serif;
+  white-space: nowrap;
+}
+.vt-intro-record-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(46,42,94,.1);
+  padding-top: 13px;
+  color: #7a8395;
+  font: 700 8px/1.2 Inter, sans-serif;
+  letter-spacing: .08em;
+}
+.vt-intro-record-foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.vt-intro-record-foot svg { color: var(--intro-ink); }
+.vt-intro-caption {
+  max-width: min(580px, calc(100vw - 38px));
+  text-align: center;
+}
+.vt-intro-caption-rule {
+  display: block;
+  width: 26px;
+  height: 2px;
+  margin: 0 auto 12px;
+  border-radius: 1px;
+  background: var(--intro-coral);
+}
+.vt-intro-caption p {
+  margin: 0;
+  color: var(--intro-ink);
+  font: 800 clamp(20px, 2.7vw, 28px)/1.2 Manrope, sans-serif;
+  letter-spacing: -.04em;
+}
+.vt-intro-caption small {
+  display: block;
+  margin-top: 9px;
+  color: var(--intro-muted);
+  font: 500 13px/1.5 Inter, sans-serif;
+}
+@keyframes vt-intro-accent {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 520px) {
+  .vt-intro-topline { width: calc(100% - 36px); }
+  .vt-intro-network { max-width: 56%; font-size: 8px; }
+  .vt-intro-main { gap: 24px; padding-top: 68px; }
+  .vt-intro-record { min-height: 265px; padding: 21px 18px 17px; }
+  .vt-intro-record-head { min-height: 102px; gap: 8px; }
+  .vt-intro-record-title strong { font-size: 21px; }
+  .vt-intro-record-title small { max-width: 185px; font-size: 11px; }
+  .vt-intro-verified { gap: 5px; padding: 7px 8px; font-size: 7px; }
+  .vt-intro-verified svg { width: 14px; height: 14px; }
+  .vt-intro-dose { min-width: 0; }
+  .vt-intro-dose-node { width: 25px; height: 25px; }
+  .vt-intro-dose-label { font-size: 7px; }
+  .vt-intro-record-foot { font-size: 7px; letter-spacing: .025em; }
+  .vt-intro-caption p { max-width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vt-intro-record::before { animation-duration: .01ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle card & border styling */
+.vt-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EAE7E1;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(35, 31, 32, 0.04), 0 1px 2px rgba(35, 31, 32, 0.02);
+  transition: all 0.2s ease-in-out;
+}
+
+.vt-card:hover {
+  border-color: #D9D4CB;
+  box-shadow: 0 4px 12px rgba(35, 31, 32, 0.06), 0 2px 4px rgba(35, 31, 32, 0.03);
+}
+
+.vt-badge-success {
+  background-color: #E8F5E9;
+  color: #1B7A3D;
+  border: 1px solid #C8E6C9;
+}
+
+.vt-badge-warning {
+  background-color: #FFF8E1;
+  color: #D97706;
+  border: 1px solid #FFE082;
+}
+
+.vt-badge-error {
+  background-color: #FFEBEE;
+  color: #B91C1C;
+  border: 1px solid #FFCDD2;
+}
+
+/* Print Optimization for Medical Records */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+
+  /* Hide everything on page by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Unhide only the printable medical report container */
+  #printable-medical-report,
+  #printable-medical-report * {
+    visibility: visible;
+  }
+
+  #printable-medical-report {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  button,
+  .print-hide {
+    display: none !important;
+  }
+
+  /* Prevent page breaks inside table rows and cards */
+  tr, .print-avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+
+
+
+
+
