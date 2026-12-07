@@ -8,6 +8,8 @@ Healthcare records shouldn't be this hard to keep track of.
 
 For the first deployment, set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The `Deploy to GitHub Pages` workflow then builds and deploys the app whenever changes are pushed to `main`. It also supports direct navigation to app routes.
 
+The default site URL is https://codewithvishhh.github.io/VacTrack/.
+
 To build locally, run `npm ci` followed by `npm run build`.
 
 ## The problem
