@@ -328,7 +328,7 @@ export function PatientPublicVerifyPage() {
               </div>
               <div className="h-8 w-px bg-white/20" />
               <div className="p-2 bg-white rounded-lg shadow-xs">
-                <QRCodeSVG value={typeof window !== 'undefined' ? `${window.location.origin}/verify/patient/${patientData.patientId}` : `https://vactrack.health/verify/patient/${patientData.patientId}`} size={56} />
+                <QRCodeSVG value={typeof window !== 'undefined' ? `${window.location.origin}${import.meta.env.BASE_URL}verify/patient/${patientData.patientId}` : `https://vactrack.health/verify/patient/${patientData.patientId}`} size={56} />
               </div>
             </div>
           </div>

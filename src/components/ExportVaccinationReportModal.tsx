@@ -45,7 +45,7 @@ export function ExportVaccinationReportModal({
 
   const recordId = `VT-MED-2026-${patient.id.replace('p_', '').toUpperCase().padStart(5, '0')}`;
   const verifyUrl = typeof window !== 'undefined' 
-    ? `${window.location.origin}/verify/patient/${patient.id}`
+    ? `${window.location.origin}${import.meta.env.BASE_URL}verify/patient/${patient.id}`
     : `https://vactrack.health/verify/patient/${patient.id}`;
 
   const handleDownloadPdf = async () => {

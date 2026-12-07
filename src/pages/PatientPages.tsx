@@ -488,13 +488,13 @@ function PatientQrRecord() {
   };
 
   const handleCopyLink = () => {
-    const link = typeof window !== 'undefined' ? `${window.location.origin}/verify/patient/${patient.id}` : `https://vactrack.health/verify/patient/${patient.id}`;
+    const link = typeof window !== 'undefined' ? `${window.location.origin}${import.meta.env.BASE_URL}verify/patient/${patient.id}` : `https://vactrack.health/verify/patient/${patient.id}`;
     navigator.clipboard?.writeText(link);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const qrVerifyUrl = typeof window !== 'undefined' ? `${window.location.origin}/verify/patient/${patient.id}` : `https://vactrack.health/verify/patient/${patient.id}`;
+  const qrVerifyUrl = typeof window !== 'undefined' ? `${window.location.origin}${import.meta.env.BASE_URL}verify/patient/${patient.id}` : `https://vactrack.health/verify/patient/${patient.id}`;
 
   return (
     <div className="w-full space-y-6">
