@@ -33,8 +33,6 @@ jobs:
           VITE_BASE_PATH: /VacTrack/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Support client-side routes
         run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
